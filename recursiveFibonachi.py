@@ -16,7 +16,7 @@ def fib(n , fibCache) :
 
 dict1 = {}
 fib(10 , dict1)
-
+print(dict1)
 
     
 
