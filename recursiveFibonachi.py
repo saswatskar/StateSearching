@@ -5,7 +5,7 @@ def fib(n , fibCache) :
     if n == 0 :
         return 0 
     if n in fibCache : 
-        print("fib({n}) already exists no need to calculate ")
+        print(f"fib({n}) already exists no need to calculate ")
         return fibCache[n] 
     value = fib(n-1 , fibCache) + fib(n-2 , fibCache)
     if n not in fibCache : 
