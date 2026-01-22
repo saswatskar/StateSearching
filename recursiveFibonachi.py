@@ -12,8 +12,10 @@ def fib(n , fibCache) :
         fibCache[n] = value
         
     print(f"fib({n}) = fib({n-1}) + fib({n-2})")
+    return value 
 
-fib(10)
+dict1 = {}
+fib(10 , dict1)
 
 
     
