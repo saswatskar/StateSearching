@@ -1,5 +1,5 @@
-  
-def setupFib(n) : 
+
+def setupFib(func) : 
     fibCache = {}
     def fib(n) :
         print(f"calculating fib({n})")
@@ -22,8 +22,14 @@ def setupFib(n) :
         return value 
     return fib
 
-x = setupFib(10)
-x(10)
+@setupFib 
+def fib(n) :
+    pass
+
+print(fib(10))
+print(fib(5))
+
+
 
 
     
