@@ -28,6 +28,10 @@ def fib(n) :
 
 print(fib(10))
 print(fib(5))
+print("/n/n/n/n")
+print(fib(8) , "\n")
+print(fib(9))
+
 
 
 

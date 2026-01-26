@@ -1,0 +1,5 @@
+so bascially it starts with recursion doing the same problem again and again , memoization is simply 
+interupting that flow and telling "yo you already did this ,i remember , this was your result" and
+this is quite literally dynamic programming , we have taken functions , and given them memory 
+
+its like a student storing the answer to each question he ever solved and using those results to answer more questions faster , i feel this is important for machine learning , google maps etc
