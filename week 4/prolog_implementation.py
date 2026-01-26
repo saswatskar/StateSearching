@@ -1,6 +1,6 @@
 
 #relationship tuples : 
-parents = [
+parents = {
     ("biscuit", "geetarani"),
     ("geetarani", "hara"),
     ("hara", "saswat"),
@@ -10,7 +10,7 @@ parents = [
     ("rashmi", "cookie"),
     ("veena", "himanya"),
     ("himanya", "chicken")
-]
+}
 male = ("hara", "biscuit", "saswat", "chocolate")
 female = ("geetarani", "pizza", "cookie", "rashmi", "kofta", "veena", "himanya", "chicken")
 spouse = [
@@ -28,8 +28,8 @@ check if ancestor(C,B) is true for any C is child of A {recursive}
 '''
 
 def ancestor_memory() :
-    memory_false = []
-    memory_true = []
+    memory_false = {}
+    memory_true = {}
     def ancestor(a , b) :
         global parents , male , female , spouse 
         nonlocal memory_false , memory_true
