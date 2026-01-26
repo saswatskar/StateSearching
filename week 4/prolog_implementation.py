@@ -27,23 +27,32 @@ check if B is child of A ( if a touple like (A,B) exists)
 check if ancestor(C,B) is true for any C is child of A {recursive}
 '''
 
+def ancestor_memory() :
+    memory = []
+    def ancestor(a , b) :
+        global parents , male , female , spouse 
+        
+        if (a,b) in parents : 
+            return True 
+        
+        nonlocal memory
+        if (a,b) in memory : 
+            return False
+        else : 
+            memory.append((a,b))
+        
+        
+        
+        
+        for rel in parents : 
+            if rel[0] == a : 
+                if ancestor(rel[1] , b) == True :
+                    return True
+        
+        
+        return False
+    return ancestor
+ancestor = ancestor_memory()
 
-def ancestor(a , b) :
-    global parents , male , female , spouse 
-
-    if (a,b) in parents : 
-        return True 
-    
-    # to be implemented
-    #  a step to add the tuple (a,b) to a closure cache to know that it has already been visited(memoize)
-    
-    
-    
-    for rel in parents : 
-        if rel[0] == a : 
-            if ancestor(rel[1] , b) == True :
-                return True
-    
-    
-    return False
+print(ancestor("biscuit" , "pizza"))
 
