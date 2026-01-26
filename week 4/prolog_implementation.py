@@ -31,9 +31,12 @@ def ancestor_memory() :
     memory = []
     def ancestor(a , b) :
         global parents , male , female , spouse 
-        
+
         if (a,b) in parents : 
             return True 
+        
+        if a == b :
+            return False #a is not ancestor of a
         
         nonlocal memory
         if (a,b) in memory : 
