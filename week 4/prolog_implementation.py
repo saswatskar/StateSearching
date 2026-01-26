@@ -28,21 +28,27 @@ check if ancestor(C,B) is true for any C is child of A {recursive}
 '''
 
 def ancestor_memory() :
-    memory = []
+    memory_false = []
+    memory_true = []
     def ancestor(a , b) :
         global parents , male , female , spouse 
+        nonlocal memory_false , memory_true
 
+        if (a,b) in memory_false : 
+            return False
+        if (a,b) in memory_true : 
+            return True 
+        
         if (a,b) in parents : 
+            memory_true.append((a,b))
             return True 
         
         if a == b :
+            memory_false.append((a,b))
             return False #a is not ancestor of a
         
-        nonlocal memory
-        if (a,b) in memory : 
-            return False
-        else : 
-            memory.append((a,b))
+        
+        
         
         
         
@@ -50,8 +56,10 @@ def ancestor_memory() :
         for rel in parents : 
             if rel[0] == a : 
                 if ancestor(rel[1] , b) == True :
+                    memory_true.append((a,b))
                     return True
         
+        memory_false.append((a,b))
         
         return False
     return ancestor
