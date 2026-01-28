@@ -1,0 +1,1 @@
+#problem is all the rules , and end goal to declare a query true or fals
