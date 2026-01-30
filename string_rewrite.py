@@ -23,6 +23,20 @@ def check_rewrite( x , y ) : #is x transformable into y?
     if x == y :
         return True 
     
+    #generation of future states
+    next_states = [] 
+    for i in range(0 , len(x)) :
+        if x[i] == "a" and x[i+1] == "b" : 
+            
+            next_states.append(transform(x , i , 0))
+            next_states.append(transform(x , i , 1))
+        
+        elif x[i] == "b" and x[i+1] == "b" :
+
+            next_states.append(transform(x , i , 2))
+        
+
+    
 
 s = "abc"
 print(transform(s , 0 , 1))
