@@ -1,0 +1,48 @@
+fact 1 : hara is parent of saswat
+-> saswat is male
+fact 2 : hara is male
+fact 3 : rashmi is parent of cookie 
+-> cookie is female
+fact 4 : rashmi is spouse of hara 
+fact 5 : geetarani is parent of hara
+-> geetarani is female
+fact 6 : biscuit is parent of geetarani
+-> biscuit is male
+fact 7 : saswat is parent of chocolate 
+-> chocolate is male
+fact 8 : Himanya is spouse of saswat 
+fact 9 : saswat is parent of pizza
+-> pizza is female
+fact 10 : kofta is parent of rashmi 
+-> kofta is female
+fact 11 : Himanya is parent of chicken
+-> chicken is female
+fact 12 : veena is parent of Himanya 
+fact 13 : veena is female
+
+rules : 
+ancestor(X , Y)
+1) X is ancestor of Y if X is parent of Y
+2) X is ancestor of Y if X is parent of Z and Z ancestor of Y
+
+okay so i have finished day 1 , but i have a problem : 
+
+we have two methods : 
+m1 : we check if X is the ancestor of parent of Y 
+m2 : we check if X's child is ancestor of Y 
+
+case 1 : lets assume that X is in fact an ancestor of Y , then :
+in both m1 and m2 , with eacch step we are moving towards each other , 
+the only differences in paths will be if one parent has multiple children in which case 
+checking through m1 is the better option since we need to check ancestry of only 2 
+
+case 2 : if x is not ancestor of y , then checking ancestry of each parent will keep recursing 
+in which case its better to use m2 because at some point we will reach a generation who doesnt have children
+
+so ideally case 1 -> method 1 , case 2 -> method 2
+
+but we dont know which case it is so we choose m2 because the consequences of being wrong
+in choosing m1 are much worse than the consequences of choosing m2
+
+is this right? or am i missing things
+

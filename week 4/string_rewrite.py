@@ -26,6 +26,8 @@ def check_rewrite( x , y ) : #is x transformable into y?
     global visited
     if x == y :
         return True 
+    #generation of future states
+    next_states = [] 
     
     #avoidance of loops (no memoization)
     if (x , y) in visited : 
@@ -35,8 +37,6 @@ def check_rewrite( x , y ) : #is x transformable into y?
         visited.append((x,y))
 
     
-    #generation of future states
-    next_states = [] 
     for i in range(0 , len(x)-1) :
         if x[i] == "a" and x[i+1] == "b" : 
             a1temp = transform(x , i , 0)
@@ -66,4 +66,4 @@ def check_rewrite( x , y ) : #is x transformable into y?
 s = "abc"
 print(transform(s , 0 , 1))
 
-print(check_rewrite("abbbab" , "aaa"))
+print(check_rewrite("abbba" , "bb"))
