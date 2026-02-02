@@ -32,6 +32,23 @@ def postorder(tree) :
         L.extend(postorder(subtree))
     L.append(tree[0])
     return L
+
+def count_nodes(tree) :
+    sum = 1
+    for subtree in tree[1] : 
+        sum+= count_nodes(subtree)
+    return sum
+
+def tree_map(f , tree) :
+    returning_tree = [f(tree[0]) , []]
+    for subtree in tree[1] :
+        returning_tree[1].append(tree_map(f,subtree))
+    
+    return returning_tree
+
+
+
+
     
 
 
