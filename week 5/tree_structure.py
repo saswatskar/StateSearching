@@ -18,6 +18,25 @@ num_branches(tree)
 replace_label(tree, new_label)
 '''
 
+def preorder(tree) :
+
+    L = [tree[0]] 
+    for subtree in tree[1] :
+        L.extend(preorder(subtree))
+    return L
+    
+def postorder(tree) :
+    
+    L = []
+    for subtree in tree[1] :
+        L.extend(postorder(subtree))
+    L.append(tree[0])
+    return L
+    
+
+
+    
+
 def label(tree) :
     return tree[0]
 
@@ -49,7 +68,7 @@ chain_tree = ["a" , ["b" , ["c" , ["d" , []]]]]
 
 wide_tree = ["a" , [["b" , []] , ["c", []] , ["d" , []]]]
 
-mixed_tree = ["a" , [["b" , [["c" , []] , ["d" , []]]] , ["e" , ["f", []]]]]
+mixed_tree = ["a" , [["b" , [["c" , []] , ["d" , []]]] , ["e" , [["f", []]]]]]
 
 T1 = ["a", [
     ["b", []],
@@ -80,6 +99,10 @@ T4 = ["a", [
 T5 = ["a", []]#yes
 
 print("yes")
+
+print(preorder(mixed_tree))
+print(postorder(mixed_tree))
+
 
 
 
