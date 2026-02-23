@@ -87,11 +87,49 @@ def tree_all(tree , p) : #p is a predicate
             if tree_all(subtree , p) == False :
                 return False
         return True
+
+def tree_find(tree , p) :
+    if p(tree[0]) == True :
+        return tree[0]
+    else :
+        for subtree in tree[1] :
+            q = tree_find(subtree , p)
+            if q is not None :
+                return q
+
+        return None
     
+def tree_find_path(tree , p) :
+    if p(tree[0]) == True :
+        return [tree[0]]
+    else : 
+        for subtree in tree[1] :
+            q = tree_find_path(subtree , p)
+            if q is not None :
+                return [tree[0]] + (q)
+        return None
 
+def tree_find_all_paths(tree , p) :
+    if p(tree[0]) == True :
+        new_list = [[tree[0]]]
+    else : 
+        new_list = []
 
-
+    for subtree in tree[1] :
+        q = tree_find_all_paths(subtree , p)
+        if len(q) != 0:
+            for path in q :
+                new_list.append([tree[0]]+path) 
     
+    return new_list
+            
+def tree_find_all_paths_gen(tree , p) :
+    if p(tree[0]) == True : 
+        yield [tree[0]] 
+    
+    for subtree in tree[1] :
+        for path in tree_find_all_paths_gen(subtree , p) :
+            yield [tree[0]] + path
 
 def label(tree) :
     return tree[0]
