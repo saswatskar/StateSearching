@@ -24,15 +24,17 @@ class mazeProblem :
         candidates = [
             (state[0]+1 , state[1]),
             (state[0]-1 , state[1]),
-            (state[0] , state[1]+1),
             (state[0] , state[1]-1),
+            (state[0] , state[1]+1),
+            
             ]
         
         next_states = []
 
         for person in candidates : 
             if person[1] < self.grid.cols and person[0] < self.grid.rows and self.grid.map[person[0]][person[1]] != 1:
-                next_states.append(person)
+                if 0<=person[0] and 0 <= person[1] :
+                    next_states.append(person)
         
 
         return next_states
@@ -69,36 +71,84 @@ next we check the sublayer for each state in the current layer
 
 first we add all the states in the current layer to cu
 '''
+from collections import deque
 
-def bfs(problem) :
+def bfs(problem):
 
-    def shortest_distance(state) :
-        
-        #queue will store tuples of (state , path to state)
+    queue = deque()
+    queue.append((problem.start, [problem.start]))
 
-        queue = [(state , [state])]
+    visited = set()
+    visited.add(problem.start)
 
-        visited = set()
+    while queue:
+        state, path = queue.popleft()
 
-        while len(queue) != 0 :
-            if queue[0][0] in visited : 
-                queue.pop(0)
-                continue
+        if problem.is_goal(state):
+            return path
 
-            if problem.is_goal(queue[0][0]) :
-                return queue[0][1]
-            
-            next_states = problem.successors(queue[0][0])
-
-            for next_state in next_states : 
-                queue.append((next_state , queue[0][1]+[next_state]))
+        for next_state in problem.successors(state):
+            if next_state not in visited:
                 visited.add(next_state)
-            
-            queue.pop(0)
-        
-        return None
-    return shortest_distance(problem.start)
+                queue.append((next_state, path + [next_state]))
 
+    return None
+
+
+
+grid1_map = [
+    [0,0,0],
+    [0,0,0],
+    [0,0,0]
+]
+
+
+grid1 = grid(grid1_map, 3, 3)
+start1 = (0,0)
+goal1 = (2,2)
+
+grid2_map = [
+    [0,0,1],
+    [0,0,0],
+    [0,0,0]
+]
+
+grid2 = grid(grid2_map, 3, 3)
+start2 = (0,0)
+goal2 = (2,2)
+
+grid3_map = [
+    [0,1,0],
+    [0,1,0],
+    [0,0,0]
+]
+
+grid3 = grid(grid3_map, 3, 3)
+start3 = (0,0)
+goal3 = (2,2)
+
+grid5_map = [
+    [0,0,0,0,1],
+    [1,1,0,1,0],
+    [0,0,0,1,0],
+    [0,1,1,1,0],
+    [0,0,0,0,0]
+]
+
+grid5 = grid(grid5_map, 5, 5)
+start5 = (0,0)
+goal5 = (4,4)
+
+
+
+print(dfs(mazeProblem(start1 , goal1 , grid1)))
+print(bfs(mazeProblem(start1 , goal1 , grid1)))
+print(dfs(mazeProblem(start2 , goal2 , grid2)))
+print(bfs(mazeProblem(start2 , goal2 , grid2)))
+print(dfs(mazeProblem(start3 , goal3 , grid3)))
+print(bfs(mazeProblem(start3 , goal3 , grid3)))
+print(dfs(mazeProblem(start5 , goal5 , grid5)))
+print(bfs(mazeProblem(start5 , goal5 , grid5)))
 
         
 
