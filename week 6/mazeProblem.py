@@ -97,7 +97,7 @@ def bfs(problem) :
             queue.pop(0)
         
         return None
-    return shortest_distance()
+    return shortest_distance(problem.start)
 
 
         
