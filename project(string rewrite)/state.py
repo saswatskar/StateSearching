@@ -2,19 +2,14 @@
 #a state is purely a string and no other data is stored in it
 
 class state :
-    def __init__(self , name):
-        self.name = name
+    def __init__(self , x , y):
+        self.x = x
+        self.y = y
     
     def __eq__(self, value):
-        if not isinstance(value , self) :
+        if not isinstance(value , state) :
             return NotImplemented
         else :
-            return self.name == value.name
+            return (self.x == value.x) and (self.y==value.y)
     def __hash__(self):
-        return hash(self.name)
-
-
-s1 = state("a")
-s2 = state("a")
-
-print(s1 == s2)
+        return hash((self.x , self.y))
