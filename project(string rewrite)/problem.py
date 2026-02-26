@@ -2,7 +2,7 @@
 
 from state import state
 
-class problem : 
+class Problem : 
     
     def __init__(self , rules):
         self.rules = rules
@@ -13,14 +13,14 @@ class problem :
     def successors(self , s : state) :
         return [] #returns the new states which can be generated upon application of rules
     
-class grid : 
+class Grid : 
     def __init__(self,map,rows,cols) :
         self.map = map
         self.cols = cols
         self.rows=rows
 
 
-class mazeProblem :
+class MazeProblem :
 
     def __init__(self , start , goal , grid) :
         self.start = start
@@ -49,3 +49,27 @@ class mazeProblem :
         
 
         return next_states
+    
+
+class NumProblem : 
+    def __init__(self , start , goal) :
+        self.start = start 
+        self.goal = goal
+
+    def is_goal(self , state) :
+        return state == self.goal 
+    
+    def successors(self , state) :
+        candidates = [
+            state+1,
+            state-1,
+            2*state
+        ]
+        next_states = []
+
+        for i in candidates :
+            if -20 <= i and i <= 20 :
+                next_states.append(i)
+        
+        return next_states
+            
