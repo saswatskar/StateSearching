@@ -13,3 +13,39 @@ class problem :
     def successors(self , s : state) :
         return [] #returns the new states which can be generated upon application of rules
     
+class grid : 
+    def __init__(self,map,rows,cols) :
+        self.map = map
+        self.cols = cols
+        self.rows=rows
+
+
+class mazeProblem :
+
+    def __init__(self , start , goal , grid) :
+        self.start = start
+        self.goal = goal 
+        self.grid = grid 
+
+    def is_goal(self,state) :
+        return self.goal == state
+
+    def successors(self , state) :
+
+        candidates = [
+            (state[0]+1 , state[1]),
+            (state[0]-1 , state[1]),
+            (state[0] , state[1]-1),
+            (state[0] , state[1]+1),
+            
+            ]
+        
+        next_states = []
+
+        for person in candidates : 
+            if person[1] < self.grid.cols and person[0] < self.grid.rows and self.grid.map[person[0]][person[1]] != 1:
+                if 0<=person[0] and 0 <= person[1] :
+                    next_states.append(person)
+        
+
+        return next_states
