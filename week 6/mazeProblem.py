@@ -71,10 +71,10 @@ next we check the sublayer for each state in the current layer
 
 first we add all the states in the current layer to cu
 '''
-from collections import deque
+
 
 def bfs(problem):
-
+    from collections import deque
     queue = deque()
     queue.append((problem.start, [problem.start]))
 
@@ -91,6 +91,37 @@ def bfs(problem):
             if next_state not in visited:
                 visited.add(next_state)
                 queue.append((next_state, path + [next_state]))
+
+    return None
+
+def bfs2(problem) :
+    from collections import deque
+    queue = deque()
+    parents = {}
+    queue.append(problem.start,)
+
+    visited = set()
+    visited.add(problem.start)
+
+    while queue:
+        state = queue.popleft()
+
+        if problem.is_goal(state):
+            path = []
+            q = state
+            while q in parents :
+                path.append(q)
+                q = parents[q]
+            path.append(q)
+
+            path.reverse()
+            return path
+
+        for next_state in problem.successors(state):
+            if next_state not in visited:
+                parents[next_state] = state
+                visited.add(next_state)
+                queue.append(next_state)
 
     return None
 
@@ -149,6 +180,11 @@ print(dfs(mazeProblem(start3 , goal3 , grid3)))
 print(bfs(mazeProblem(start3 , goal3 , grid3)))
 print(dfs(mazeProblem(start5 , goal5 , grid5)))
 print(bfs(mazeProblem(start5 , goal5 , grid5)))
+print("\n\n\n\n")
+print(bfs2(mazeProblem(start1 , goal1 , grid1)))
+print(bfs2(mazeProblem(start2 , goal2 , grid2)))
+print(bfs2(mazeProblem(start3 , goal3 , grid3)))
+print(bfs2(mazeProblem(start5 , goal5 , grid5)))
 
         
 

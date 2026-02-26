@@ -2,7 +2,10 @@
 
 class animal : 
     alive = True
-
+    def __init__(self , limbs , eyes , name) :
+        self.limbs = limbs
+        self.eyes = eyes
+        self.name = name
     def eat(self) :
         print("this animal eats")
     

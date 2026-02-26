@@ -1,2 +1,56 @@
 #solver is going to procedurally apply the rules to prove or disprove states or 
 # break them down into further states and try to prove them
+
+class Solver : 
+    def solve(self , problem) :
+        raise NotImplementedError("sublcasses must implement solve()")
+
+class DFSsolver(Solver) :
+    
+    def solve(self ,problem) :
+        visited = set()
+
+        def execute(state) :
+            if state in visited : 
+                return None
+            else : 
+                visited.add(state)
+
+            if problem.is_goal(state) :
+                return [state]
+            
+
+            next_states = problem.successors(state)
+
+            for next_state in next_states :
+                a = execute(next_state)
+                if a is not None :
+                    return [state] + a 
+            return None
+
+        
+        return execute(problem.start)
+    
+class BFSsolver(Solver) :
+    
+
+    def solve(self ,problem):
+        from collections import deque
+        queue = deque()
+        queue.append((problem.start, [problem.start]))
+
+        visited = set()
+        visited.add(problem.start)
+
+        while queue:
+            state, path = queue.popleft()
+
+            if problem.is_goal(state):
+                return path
+
+            for next_state in problem.successors(state):
+                if next_state not in visited:
+                    visited.add(next_state)
+                    queue.append((next_state, path + [next_state]))
+
+        return None
