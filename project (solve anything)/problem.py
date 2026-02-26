@@ -1,7 +1,8 @@
 #problem is all the rules , and end goal to declare a query true or false
 
 from state import state
-
+'''
+problem architecture
 class Problem : 
     
     def __init__(self , rules):
@@ -12,7 +13,7 @@ class Problem :
     
     def successors(self , s : state) :
         return [] #returns the new states which can be generated upon application of rules
-    
+'''   
 class Grid : 
     def __init__(self,map,rows,cols) :
         self.map = map
