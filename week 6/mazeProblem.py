@@ -98,7 +98,7 @@ def bfs2(problem) :
     from collections import deque
     queue = deque()
     parents = {}
-    queue.append(problem.start,)
+    queue.append(problem.start)
 
     visited = set()
     visited.add(problem.start)

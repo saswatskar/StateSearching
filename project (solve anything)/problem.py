@@ -44,8 +44,8 @@ class MazeProblem :
         next_states = []
 
         for person in candidates : 
-            if person[1] < self.grid.cols and person[0] < self.grid.rows and self.grid.map[person[0]][person[1]] != 1:
-                if 0<=person[0] and 0 <= person[1] :
+            if person[1] < self.grid.cols and person[0] < self.grid.rows  and 0<=person[0] and 0 <= person[1]:
+                if  self.grid.map[person[0]][person[1]] != 1:
                     next_states.append(person)
         
 
