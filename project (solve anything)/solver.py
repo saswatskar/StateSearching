@@ -85,6 +85,47 @@ class BFSsolver_2(Solver) :
                     queue.append(next_state)
 
         return None
+    
+class DLSsolver(Solver) :
+    def __init__(self , limit) :
+        self.limit = limit
+
+    def solve(self , problem) :
+        visited = set()
+
+        def execute(state , depth = 0 ) :
+
+            if problem.is_goal(state) :
+                return [state]
+            
+            if depth == self.limit :
+                return "cutoff"
+
+            if state in visited : 
+                return None
+
+            visited.add(state)
+
+            next_states = problem.successors(state) 
+
+            depthlimit_reached = False
+            for next_state in next_states : 
+                a = execute(next_state , depth+1)
+                if type(a) == list :
+                    return [state] + a
+                
+                if a == "cutoff" :
+                    depthlimit_reached =True
+            
+            if depthlimit_reached :
+                return "cutoff"
+            
+            return None
+            
+        return execute(problem.start)
+            
+            
+
 
 
 

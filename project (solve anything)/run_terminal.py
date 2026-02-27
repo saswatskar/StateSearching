@@ -22,7 +22,12 @@ print(solver1.solve(problem1))
 
 
 
-solver_number = solver.BFSsolver_2()
+solver_number = solver.DFSsolver()
 problem_number = problem.NumProblem(2 , 9)
 
 print(solver_number.solve(problem_number))
+
+solver_number_2 = solver.DLSsolver(20)
+
+print(solver_number_2.solve(problem_number))
+
