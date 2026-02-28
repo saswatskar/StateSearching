@@ -91,9 +91,8 @@ class DLSsolver(Solver) :
         self.limit = limit
 
     def solve(self , problem) :
-        visited = set()
 
-        def execute(state , depth = 0 ) :
+        def execute(state , depth,path_set) :
 
             if problem.is_goal(state) :
                 return [state]
@@ -101,28 +100,52 @@ class DLSsolver(Solver) :
             if depth == self.limit :
                 return "cutoff"
 
-            if state in visited : 
+            if state in path_set : 
                 return None
 
-            visited.add(state)
+            path_set.add(state)
 
             next_states = problem.successors(state) 
 
             depthlimit_reached = False
             for next_state in next_states : 
-                a = execute(next_state , depth+1)
+                a = execute(next_state , depth+1 , path_set)
                 if type(a) == list :
                     return [state] + a
                 
                 if a == "cutoff" :
                     depthlimit_reached =True
             
+            path_set.remove(state)
+            
             if depthlimit_reached :
                 return "cutoff"
             
             return None
             
-        return execute(problem.start)
+        return execute(problem.start , 0 , set())
+    
+class IDSsolver(Solver) :
+    def solve(self , problem) :
+        depth = 0
+        
+        while True : 
+
+            cheating = DLSsolver(depth)
+            a = cheating.solve(problem)
+
+            if isinstance(a , list) :
+                print(f"found list at {depth} ")
+                return a
+            
+            if a is None : 
+                return None
+            
+            #if a is cutoff
+            depth+=1
+
+
+
             
             
 

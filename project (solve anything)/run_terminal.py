@@ -31,3 +31,8 @@ solver_number_2 = solver.DLSsolver(20)
 
 print(solver_number_2.solve(problem_number))
 
+solver_ids = solver.IDSsolver()
+solver_BFS = solver.BFSsolver_2()
+print(solver_ids.solve(problem_number))
+print(solver_BFS.solve(problem_number))
+
