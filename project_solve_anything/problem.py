@@ -15,10 +15,23 @@ class Problem :
 
 class Grid : 
     def __init__(self,map,rows,cols) :
-        self.map = map
-        self.cols = cols
-        self.rows=rows
+        self._map = map
+        self._cols = cols
+        self._rows=rows
+    
+    def in_bounds(self , state) :
+        if state[0] >= 0 and state[1] >= 0 :
+            if state[0] < self._rows and state[1] < self._cols  :
+                return True
+        
+        return False
 
+    def is_valid(self,state) :
+
+        if self._map[state[0]][state[1]] == 1 :
+            return False
+        
+        return True
 class MazeProblem(Problem) :
     
 
@@ -41,15 +54,14 @@ class MazeProblem(Problem) :
             ]
         
         next_states = []
-
-        for person in candidates : 
-            if person[1] < self._grid.cols and person[0] < self._grid.rows  and 0<=person[0] and 0 <= person[1]:
-                if  self._grid.map[person[0]][person[1]] != 1:
-                    next_states.append(person)
         
+        for person in candidates : 
+            if self._grid.in_bounds(person) and self._grid.is_valid(person) :
+                next_states.append(person)
 
         return next_states
     
+
     def get_start(self) :
         return self._start
     

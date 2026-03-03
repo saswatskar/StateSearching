@@ -37,7 +37,7 @@ class BFSsolver(Solver) :
         from collections import deque
         queue = deque()
         a = problem.get_start()
-        queue.append((a, [problem.start]))
+        queue.append((a, [a]))
 
         visited = set()
         visited.add(a)
