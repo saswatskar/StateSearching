@@ -91,3 +91,52 @@ class NumProblem(Problem) :
     def get_start(self) :
         return self._start
             
+
+class WordLadderProblem(Problem) :
+    
+    def __init__(self , start , goal , dictionary) :
+            #dict is set
+        self._start = start
+        self._goal = goal
+        self._dict = dictionary
+
+        if len(start) != len(goal) :
+            raise ValueError("len(start) should be equal to len(goal)")
+
+    
+    def is_goal(self , state) :
+        return state == self._goal
+    
+    def get_start(self) :
+        return self._start
+    
+    def successors(self, state):
+
+        alphabets = "abcdefghijklmnopqrstuvwxyz"
+        next_states = []
+
+        for i in range(len(state)):
+            for letter in alphabets:
+
+                if letter == state[i]:
+                    continue
+
+                candidate = state[:i] + letter + state[i+1:]
+
+                if candidate in self._dict:
+                    next_states.append(candidate)
+
+        return next_states    
+        
+
+
+                
+
+
+
+
+
+
+
+
+
