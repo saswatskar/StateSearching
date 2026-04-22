@@ -1,16 +1,14 @@
 #problem is all the rules , and end goal to declare a query true or false
 
-from state import state
-
 #problem architecture
 class Problem : 
     def get_start(self) :
         raise NotImplementedError
 
-    def is_goal(self , s : state) :
+    def is_goal(self , state) :
         raise NotImplementedError
     
-    def successors(self , s : state) :
+    def successors(self , state) :
         raise NotImplementedError
 
 class Grid : 

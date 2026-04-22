@@ -149,7 +149,35 @@ class IDSsolver(Solver) :
 
 
             
+class RandomWalkSolver(Solver) :
+
+    def __init__(self , max_steps = 1000) :
+        self._max_steps = max_steps
+
+    def solve(self , problem) :
+        import random
+        state = problem.get_start()
+
+        path = [state]
+
+        for step in  range(0,self._max_steps) :
+
+            if problem.is_goal(state) :
+                return path
             
+            sucks = problem.successors(state) 
+
+            if len(sucks) == 0 :
+                return None
+
+            successor = random.choice(sucks)
+
+            state = successor
+            path.append(state)
+        
+        return None
+
+        
 
 
 

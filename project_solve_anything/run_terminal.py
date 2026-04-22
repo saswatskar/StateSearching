@@ -43,3 +43,8 @@ dictionary = {
 problem7 = problem.WordLadderProblem("cold" , "warm" , dictionary)
 
 print(solver_BFS.solve(problem7))
+
+randomsolver = solver.RandomWalkSolver()
+
+print(randomsolver.solve(problem7))
+print(randomsolver.solve(problem_number))

@@ -208,3 +208,9 @@ Introduce heuristic-based solver (A*)
 
 
 
+week 7 day 3 :
+
+    #we shall implement wordLadderProblem  
+        we cant touch solver , if we touch solver there is some contract and abstracion leaks
+        dictionary is a set to introduce o(1) search time , since each item is unique
+        for the new problem.
