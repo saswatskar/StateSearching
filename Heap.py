@@ -39,8 +39,11 @@ class Heap :
         if self._left_child(index) is None :
             return
         elif self._right_child(index) is None : 
-            self.array[2*index+1] , self.array[index] = self.array[index] , self._left_child(index)
-            self._sift_down(2*index+1)  
+            if self._left_child(index) > self.array[index] :
+                self.array[2*index+1] , self.array[index] = self.array[index] , self._left_child(index)
+                self._sift_down(2*index+1) 
+            else :
+                return 
         else : 
             a = self._left_child(index)
             b = self._right_child(index)
